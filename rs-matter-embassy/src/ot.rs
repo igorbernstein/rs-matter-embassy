@@ -51,10 +51,21 @@ pub mod openthread {
     pub use openthread::*;
 }
 
-/// The maximum number of sockets that the Matter stack would use:
-/// - One, for the UDP socket used by the Matter protocol
-// TODO: Make it configurable with a feature
-const OT_MAX_UDP_SOCKETS: usize = 1;
+/// The number of OpenThread UDP sockets: one for the Matter protocol, plus optional additional
+/// application sockets, bound with `NetStack::bind` from a `UserTask`.
+const OT_MAX_UDP_SOCKETS: usize = 1 + OT_EXTRA_UDP_SOCKETS;
+
+cfg_if::cfg_if! {
+    if #[cfg(feature = "ot-extra-sockets-4")] {
+        const OT_EXTRA_UDP_SOCKETS: usize = 4;
+    } else if #[cfg(feature = "ot-extra-sockets-2")] {
+        const OT_EXTRA_UDP_SOCKETS: usize = 2;
+    } else if #[cfg(feature = "ot-extra-sockets-1")] {
+        const OT_EXTRA_UDP_SOCKETS: usize = 1;
+    } else {
+        const OT_EXTRA_UDP_SOCKETS: usize = 0;
+    }
+}
 
 const OT_MAX_SRP_RECORDS: usize = 4;
 const OT_SRP_BUF_SZ: usize = 512;

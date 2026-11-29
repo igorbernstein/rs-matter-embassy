@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [?.??.?] - ????-??-??
+* New: `ot-extra-sockets-1/2/4` features, for OpenThread UDP sockets of the application's own beyond the Matter one, as `enet-extra-sockets-*` does for `embassy-net`
 * New: Matter over TCP with `embassy-net`, behind the `tcp` feature (`EnetStack::new_with_tcp`, `with_tcp_config`)
 * New: `WifiConfig` and `with_wifi_config` on `EspWifiRadio` and `EspWifiController`, to configure Matter scan settings, 802.11 protocols (e.g. 802.11ax on ESP32-C6), and station association options
 * Fix: with the `nimble` backend, the BLE peripheral stops advertising and disconnects when the commissioning window closes; before, a controller that outlives the peripheral's run (`ControllerGattPeripheral`, e.g. the Pico W) kept advertising. The `trouble` backend still has this problem (TODO)

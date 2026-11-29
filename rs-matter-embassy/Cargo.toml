@@ -28,6 +28,12 @@ enet-extra-sockets-4 = []
 enet-extra-sockets-2 = []
 enet-extra-sockets-1 = []
 
+# Additional OpenThread UDP sockets beyond the Matter one.
+# The default is 0 additional sockets. If multiple values are enabled, the largest wins.
+ot-extra-sockets-4 = []
+ot-extra-sockets-2 = []
+ot-extra-sockets-1 = []
+
 # Number of subscriptions
 max-subscriptions-32 = ["rs-matter/stack-max-subscriptions-32"]
 max-subscriptions-16 = ["rs-matter/stack-max-subscriptions-16"]
